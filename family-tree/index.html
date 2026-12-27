@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Santiago Family Tree</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#c9e2a5,#10271b);--deep:light-dark(#1d5a37,#0a1c13);--card:light-dark(#fff,#1f4430);--gone:light-dark(#e4efd3,#173323);--ink:light-dark(#12301e,#eef7e2);--soft:light-dark(#3d5a45,#b4cdb3);--bark:light-dark(#6a4427,#a87b53);--gold:#ffc928;--line:light-dark(#8fb16b,#3b6249);--bad:light-dark(#a3201c,#ffb0a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px}
+p{margin:0}
+.wrap{max-width:1272px;margin:auto;padding-inline:16px}
+header{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:34px;position:relative}
+#branch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.count{margin:12px 0 20px;color:#dcedc6;font-size:17px;max-width:34ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:8px 16px;font-weight:600}
+button.main{background:var(--gold);color:#2b2200;border-color:var(--gold)}
+button:disabled{opacity:.5;cursor:default}
+button.bad{color:var(--bad)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#next{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+#next button{width:100%;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:start;background:#fff;color:#12301e;border:0;padding:10px 14px}
+#next .day{background:var(--gold);color:#2b2200;border-radius:8px;text-align:center;line-height:1.05;padding:6px 2px;font-size:14px}
+.day b{display:block;font:800 24px/1 Gabarito,sans-serif}
+#next small{color:#3d5a45}
+small{font-size:14px;font-weight:400;display:block;color:var(--soft)}
+#note{background:var(--gold);color:#2b2200;padding-block:12px}#note .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+[hidden]{display:none!important}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:26px 14px}
+.bar h2{margin-inline-end:auto}
+.bar input{width:190px}
+input,select,textarea{font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--gold);color:#2b2200}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{background:var(--gold);color:#2b2200}}
+#view{overflow:auto;max-height:920px;min-height:300px;border-block:2px solid var(--line);cursor:grab;touch-action:pan-x pan-y}
+#view.drag{cursor:grabbing;user-select:none}
+#size{position:relative;margin:auto}
+#stage{position:absolute;inset:0 auto auto 0;transform-origin:0 0}
+#stage svg{position:absolute;inset:0;overflow:visible}
+.ph{font:600 14px/1.3 Figtree,sans-serif;color:var(--ink);border:1.5px dashed var(--bark);border-radius:7px;padding:0 6px;background:light-dark(#fff3c4,#4b4416);display:inline-block;min-height:0;cursor:pointer}
+.plus{position:absolute;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}.plus i{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2b2200;font:800 22px/29px Gabarito,sans-serif;text-align:center}
+.pick{display:grid;gap:10px;margin-top:18px}.pick button{text-align:start;padding:12px 16px}
+.wed{position:absolute;width:50px;height:44px;padding:2px;font-size:13px}dd .ph{padding:4px 10px;margin:0 4px 4px 0}
+.p{position:absolute;width:184px;height:164px;padding:16px 10px 8px;border-radius:16px;border:2px solid var(--line);background:var(--card);text-align:center;font-weight:400;line-height:1.25;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.p b{flex:none;font:600 17px/1.15 Gabarito,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.p span{font-size:14px;color:var(--soft)}
+.p.gone{background:var(--gone);border-style:solid;border-color:transparent}
+.p.today{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold)}
+.p.dim{opacity:.25}
+.p.hit{outline:4px solid var(--gold);outline-offset:3px}
+.p svg{position:absolute!important;inset:-15px auto auto calc(50% - 15px)!important;width:30px;height:30px}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:30px 36px;padding-block:8px 60px}
+.months ul{list-style:none;margin:10px 0 0;padding:0;border-top:3px solid var(--deep)}
+.months li button{width:100%;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;text-align:start;padding:11px 0;align-items:start}
+.months .num{font:800 28px/1 Gabarito,sans-serif}
+.months .nm,.nm{overflow-wrap:anywhere}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:24px;overflow:auto}
+dialog::backdrop{background:#04140bb3}
+dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:9px 12px;margin:18px 0}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+dd button{min-height:32px;padding:2px 10px;margin:0 4px 4px 0;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+form{display:grid;gap:16px}label{display:grid;gap:4px;font-weight:600}
+fieldset{border:0;border-top:2px solid var(--line);padding:12px 0 0;margin:0;display:grid;gap:10px}legend{font:600 18px Gabarito,sans-serif;padding:0 10px 0 0}
+.dmy{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check{display:flex;align-items:center;gap:10px}.check input{width:24px;min-height:24px;height:24px}
+.err{color:var(--bad);font-weight:600}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;width:max-content;max-width:calc(100vw - 32px);background:var(--deep);color:#fff;border-radius:14px;padding:10px 16px;display:flex;gap:12px;align-items:center;z-index:9;border:1px solid var(--line)}
+#toast button{color:#2b2200;background:var(--gold);border:0}
+@media(max-width:640px){header .wrap{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:26px}.bar h2{width:100%}.bar input{width:100%}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}}
+</style></head><body>
+<header><svg id="branch" aria-hidden="true"></svg><div class="wrap">
+<div><h1>Santiago Family Tree</h1><p class="count" id="count">Opening the family records…</p><button class="main" id="add" disabled>Add a relative</button></div>
+<ul id="next" aria-label="Next celebrations"></ul></div></header>
+<div id="note" role="status" hidden><div class="wrap"><span id="noteText"></span></div></div>
+<main>
+<div class="wrap bar"><h2>The tree</h2>
+<input id="find" type="search" placeholder="Find a name" aria-label="Find a name">
+<div class="chips" id="who"><button data-v="all" aria-pressed="true">Everyone</button><button data-v="living" aria-pressed="false">Living</button><button data-v="gone" aria-pressed="false">Remembered</button></div>
+<div class="chips"><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></div></div>
+<div id="view" tabindex="0" aria-label="Family tree, scrolls in both directions"><div id="size"><div id="stage"></div></div></div>
+<div class="wrap"><div class="bar"><h2>The next 12 months</h2>
+<div class="chips" id="kind"><button data-v="all" aria-pressed="true">All dates</button><button data-v="birthday" aria-pressed="false">Birthdays</button><button data-v="wedding" aria-pressed="false">Weddings</button><button data-v="memory" aria-pressed="false">Remembrance</button></div></div>
+<div class="months" id="months"></div></div>
+<p class="wrap" style="padding-block:0 40px"><small>Records correct as of 27 December 2026. To correct or add something, message Royd.</small></p></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),MON='January February March April May June July August September October November December'.split(' ');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const flower=g=>`<svg viewBox="-16 -16 32 32" aria-hidden="true">${[0,72,144,216,288].map(a=>`<ellipse rx="5.6" ry="8" cy="-7.4" transform="rotate(${a})" fill="${g?'#fffdf4':'#ffc928'}" stroke="${g?'#9db586':'#d99a00'}"/>`).join('')}<circle r="3.4" fill="${g?'#c9d98f':'#a8480f'}"/></svg>`;
+
+/* ---------- dates: {y,m,d}, any part may be missing ---------- */
+const now=()=>{const t=new Date;return{y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()}};
+const num=v=>Number.isInteger(+v)&&+v>0?+v:null;
+const dt=o=>({y:num(o?.y),m:num(o?.m),d:num(o?.d)});
+const utc=(y,m,d)=>Date.UTC(y,m-1,d)/864e5;
+const leap=y=>new Date(Date.UTC(y,1,29)).getUTCMonth()===1;
+const show=o=>{o=dt(o);return[o.d,o.m&&MON[o.m-1],o.y].filter(Boolean).join(' ')};
+// whole years from a to b; about=true when month or day is missing
+const years=(a,b)=>{a=dt(a);b=dt(b);if(!a.y||!b.y)return null;const n=b.y-a.y;if(!a.m||!b.m||(a.m===b.m&&(!a.d||!b.d)))return{n,about:true};return{n:n-((b.m<a.m||(b.m===a.m&&b.d<a.d))?1:0),about:false}};
+const ageText=p=>{if(p.unsure)return'';const a=years(p.born,p.dead?p.died:now());return a&&a.n>=0?(a.about?'about ':'')+a.n:''};
+const nextOn=(o,t=now())=>{o=dt(o);if(!o.m||!o.d)return null;const on=y=>({y,m:o.m,d:o.m===2&&o.d===29&&!leap(y)?28:o.d});let x=on(t.y);if(utc(x.y,x.m,x.d)<utc(t.y,t.m,t.d))x=on(t.y+1);return{...x,in:utc(x.y,x.m,x.d)-utc(t.y,t.m,t.d)}};
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const inDays=n=>n===0?'Today':n===1?'Tomorrow':`In ${n} days`;
+
+/* ---------- data ---------- */
+const SEX=['Male','Female','Non-binary','Other'];
+const NONAME='Name to be added';
+const clean=(id,x)=>({id,sort:+x.sort||0,name:String(x.name||NONAME),nick:String(x.nick||''),gender:SEX.includes(x.gender)?x.gender:'',born:dt(x.born),dead:!!x.dead,unsure:!x.dead&&!!x.unsure,died:dt(x.died),parents:(Array.isArray(x.parents)?x.parents:[]).map(String).slice(0,2),note:String(x.note||'')});
+const cleanC=(id,x)=>({id,a:String(x.a),b:String(x.b),date:dt(x.date),status:['married','partners','separated'].includes(x.status)?x.status:'married'});
+const D=(d,m,y)=>({y,m,d});
+const EX={p:[['a','Lolo',D(14,2,1938),D(3,11,2016)],['b','Lola',D(8,1,1941)],['c','Lolo sa ina',D(21,6,1940),D(17,1,2009)],['d','Lola sa ina',D(30,9,1944),D(5,4,2021)],['e','Tita',D(12,3,1964),0,'a','b'],['f','Tatay',D(19,7,1967),0,'a','b'],['g','Nanay',D(2,1,1969),0,'c','d'],['h','Tito',D(25,10,1972),0,'c','d'],['i','Asawa ni Tita',D(6,5,1962)],['j','Pinsan',D(11,8,1990),0,'e','i'],['k','Ate',D(23,2,1993),0,'f','g'],['l','Bunso',D(16,12,1998),0,'f','g'],['m','Asawa ni Pinsan',D(4,4,1991)],['n','Pamangkin',D(29,1,2020),0,'j','m']].map(r=>clean(r[0],{name:'Example '+r[1],born:r[2],dead:!!r[3],died:r[3],parents:r.slice(4)})),
+c:[['a','b',D(15,5,1962)],['c','d',D(20,12,1966)],['e','i',D(18,2,1988)],['f','g',D(9,1,1992)],['j','m',D(27,6,2018)]].map((r,i)=>cleanC('x'+i,{a:r[0],b:r[1],date:r[2]}))};
+let P=[],C=[],example=false,db=null,edit=false,who='all',kind='all',zoom=0,draft=null,L=null,ready=false;
+const by=id=>P.find(p=>p.id===id),nm=id=>by(id)?.name||'',other=(c,id)=>c.a===id?c.b:c.a;
+const couplesOf=id=>C.filter(c=>(c.a===id||c.b===id)&&by(other(c,id)));
+const bornKey=p=>p.born.y?p.born.y*400+(p.born.m||0)*31+(p.born.d||0):p.sort||9e6;
+const kids=id=>P.filter(p=>p.parents.includes(id)).sort((a,b)=>bornKey(a)-bornKey(b));
+const below=id=>{const s=new Set,go=i=>kids(i).forEach(k=>s.has(k.id)||(s.add(k.id),go(k.id)));go(id);return s};
+
+function events(){
+ const out=[],put=(o,kind,text,p)=>{const n=nextOn(o);if(n)out.push({...n,kind,text:text(dt(o).y?n.y-dt(o).y:null),p})};
+ for(const p of P){
+  if(p.unsure)put(p.born,'birthday',()=>[p.name,'Birth date'],p);
+  else if(!p.dead)put(p.born,'birthday',n=>[p.name,n===null?'Birthday':n?`Birthday, turns ${n}`:'Born today'],p);
+  else{put(p.born,'memory',n=>[p.name,n?`Birth anniversary, would be ${n}`:'Birth anniversary'],p);
+   put(p.died,'memory',n=>[p.name,n?`${ord(n)} death anniversary`:'Death anniversary'],p)}}
+ for(const c of C){const a=by(c.a),b=by(c.b);if(!a||!b||c.status!=='married')continue;const gone=a.dead||b.dead,uns=a.unsure||b.unsure;
+  put(c.date,gone?'memory':'wedding',n=>[`${a.name} and ${b.name}`,(n?ord(n)+' w':'W')+'edding anniversary'+(gone?', remembered':'')],uns?{...a,unsure:true}:a)}
+ return out.sort((x,y)=>x.in-y.in);
+}
+
+/* ---------- layout ---------- */
+const W=184,H=164,GAP=56,SEP=34,ROW=268;
+function layout(){
+ const par={},root=i=>par[i]===i?i:(par[i]=root(par[i])),join=(a,b)=>par[root(a)]=root(b);
+ P.forEach(p=>par[p.id]=p.id);const pars=p=>p.parents.filter(by);
+ C.forEach(c=>by(c.a)&&by(c.b)&&join(c.a,c.b));P.forEach(p=>{const q=pars(p);if(q[1])join(q[0],q[1])});
+ const U={};P.forEach(p=>(U[root(p.id)]??={m:[],g:0,x:0}).m.push(p));
+ const us=Object.values(U),uo=id=>U[root(id)];
+ const links=[];P.forEach(p=>{const q=pars(p)[0];if(q&&uo(q)!==uo(p.id))links.push({u:uo(q),c:uo(p.id),p,q:pars(p)})});
+ for(let i=0,ch=1;ch&&i<=us.length;i++){ch=0;for(const l of links)if(l.c.g<l.u.g+1){l.c.g=l.u.g+1;ch=1}}
+ [...us].sort((a,b)=>b.g-a.g).forEach(u=>{if(!links.some(l=>l.c===u)){const k=links.filter(l=>l.u===u);if(k.length)u.g=Math.min(...k.map(l=>l.c.g))-1}});
+ const min=Math.min(...us.map(u=>u.g));us.forEach(u=>{u.g-=min;u.w=u.m.length*W+(u.m.length-1)*GAP;const kin=u.m.filter(p=>pars(p).length);u.k=Math.min(...(kin.length?kin:u.m).map(bornKey))});
+ const seen=new Set;let n=0;
+ const visit=u=>{if(seen.has(u))return;seen.add(u);const k=links.filter(l=>l.u===u).sort((a,b)=>bornKey(a.p)-bornKey(b.p));k.forEach(l=>visit(l.c));u.x=k.length?k.reduce((s,l)=>s+l.c.x,0)/k.length:(n++)*(W+SEP)*1.5};
+ [...us].sort((a,b)=>a.g-b.g||a.k-b.k).forEach(visit);
+ const rows=[];us.forEach(u=>(rows[u.g]??=[]).push(u));
+ const off=(u,id)=>u.m.findIndex(p=>p.id===id)*(W+GAP)+W/2-u.w/2;
+ const mid=l=>l.u.x+l.q.reduce((s,i)=>s+off(l.u,i),0)/l.q.length;
+ const arrange=u=>{ // hub in the middle, otherwise by the side their parents are on
+  if(u.m.length<2)return;const deg=p=>couplesOf(p.id).length,up=p=>{const l=links.find(l=>l.p===p);return l?mid(l):null};
+  if(u.m.length===2){const[a,b]=u.m,x=up(a),y=up(b);if(x!==null&&y!==null?x>y:x===null&&y!==null)u.m.reverse();return}
+  const s=[...u.m].sort((a,b)=>deg(b)-deg(a)||bornKey(a)-bornKey(b)),r=[];s.forEach((p,i)=>i%2?r.push(p):r.unshift(p));u.m=r};
+ const place=(row,t)=>{ // closest positions to the targets that keep order and spacing
+  let o=0;const b=[];row.forEach((u,i)=>{if(i)o+=row[i-1].w/2+SEP+u.w/2;u.o=o;b.push({s:t[i]-o,n:1});while(b.length>1&&b.at(-2).s/b.at(-2).n>b.at(-1).s/b.at(-1).n){const z=b.pop();b.at(-1).s+=z.s;b.at(-1).n+=z.n}});
+  let i=0;b.forEach(z=>{for(let j=0;j<z.n;j++,i++)row[i].x=z.s/z.n+row[i].o})};
+ const aim=(u,dir)=>{const v=[];links.forEach(l=>{if(dir!=='up'&&l.c===u)v.push(mid(l)-off(u,l.p.id));if(dir!=='down'&&l.u===u)v.push(l.c.x+off(l.c,l.p.id)-(mid(l)-u.x))});return v.length?v.reduce((a,b)=>a+b)/v.length:u.x};
+ rows.forEach(r=>{r.sort((a,b)=>a.x-b.x);place(r,r.map(u=>u.x))});
+ for(let s=0;s<6;s++){rows.forEach((r,g)=>{r.forEach(arrange);if(g){const k=new Map(r.map(u=>[u,aim(u,'down')])),o=new Map(r.map(u=>{const v=links.filter(l=>l.c===u).map(mid);return[u,v.length?v.reduce((a,b)=>a+b)/v.length:u.x]}));r.sort((a,b)=>Math.abs(o.get(a)-o.get(b))>1?o.get(a)-o.get(b):a.k-b.k);place(r,r.map(u=>k.get(u)))}});
+  for(let g=rows.length-1;g>=0;g--){const r=rows[g],k=new Map(r.map(u=>[u,aim(u,'up')]));if(!g)r.sort((a,b)=>k.get(a)-k.get(b));place(r,r.map(u=>k.get(u)))}}
+ for(let s=0;s<40;s++){rows.forEach((r,g)=>g&&place(r,r.map(u=>aim(u,'down'))));for(let g=rows.length-1;g>=0;g--)place(rows[g],rows[g].map(u=>aim(u,s<39?'up':'both')))}
+ rows.forEach((r,g)=>g&&place(r,r.map(u=>aim(u,'down'))));
+ const pos={},x0=Math.min(...us.map(u=>u.x-u.w/2))-40;
+ us.forEach(u=>u.m.forEach(p=>pos[p.id]={x:u.x+off(u,p.id)-x0,y:46+u.g*ROW,g:u.g}));
+ return{pos,w:Math.max(...us.map(u=>u.x+u.w/2))-x0+40,h:46+(rows.length-1)*ROW+H+40,links};
+}
+// a tappable gap: opens the edit form on the field named in data-f
+const ph=(f,t,tag='i')=>example||!edit?'':`<${tag} class="ph" data-f="${f}">${t}</${tag}>`;
+const bornLine=(p,tag)=>{const b=p.born,t=esc(show(b));return!t?ph('f-born-d','Add birthday',tag):!b.y?t+' '+ph('f-born-y','Add year',tag):!b.m||!b.d?t+' '+ph(b.m?'f-born-d':'f-born-m','Add day',tag):t};
+function drawTree(){
+ const st=$('stage');if(!P.length){st.innerHTML='';L=null;return}
+ L=layout();const{pos}=L,t=now(),th=g=>Math.max(1.75,3-g*.5);let s='';
+ for(const l of L.links){const k=pos[l.p.id],q=l.q.map(i=>pos[i]),next=q[1]&&Math.abs(q[0].x-q[1].x)<W+GAP+2;
+  const x=next?(q[0].x+q[1].x)/2:q[0].x,y=next?q[0].y+H/2:q[0].y+H,b=q[0].y+H+8,e=k.y-6,h=(e-b)*.55;
+  s+=`<path d="M${x} ${y}V${b}C${x} ${b+h} ${k.x} ${e-h} ${k.x} ${e}" stroke-width="${th(q[0].g)}"/>`}
+ let r='',wb='';for(const c of C){const a=pos[c.a],b=pos[c.b];if(!a||!b)continue;const x=(a.x+b.x)/2,y=a.y+H/2,adj=Math.abs(a.x-b.x)<W+GAP+2;
+  s+=adj?`<path d="M${a.x} ${y}H${b.x}" stroke-width="2" ${c.status==='separated'?'stroke-dasharray="6 6"':''}/>`:`<path d="M${a.x} ${a.y+H}Q${x} ${a.y+H+46} ${b.x} ${b.y+H}" stroke-width="2" stroke-dasharray="6 6"/>`;
+  if(adj&&c.status==='married')r+=`<g fill="none" stroke="var(--bg)" stroke-width="7"><circle cx="${x-5}" cy="${y}" r="8"/><circle cx="${x+5}" cy="${y}" r="8"/></g><g fill="none" stroke="#e0a400" stroke-width="2.5"><circle cx="${x-5}" cy="${y}" r="8"/><circle cx="${x+5}" cy="${y}" r="8"/></g>${c.date.y?`<text x="${x}" y="${y-17}" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="600">${c.date.y}</text>`:''}`;
+  if(adj&&c.status==='married'&&!c.date.y&&!example&&edit)wb+=`<button class="ph wed" data-f="c${couplesOf(c.a).indexOf(c)}-d" data-p="${esc(c.a)}" style="left:${x-25}px;top:${a.y+4}px" aria-label="Add wedding date">Add date</button>`}
+ const q=$('find').value.trim().toLowerCase();
+ st.innerHTML=`<svg width="${L.w}" height="${L.h}" aria-hidden="true"><g fill="none" stroke="var(--bark)" stroke-linecap="round">${s}</g>${r}</svg>`+wb+[...P].sort((a,b)=>pos[a.id].y-pos[b.id].y||pos[a.id].x-pos[b.id].x).map(p=>{const o=pos[p.id],a=ageText(p),bd=!p.dead&&!p.unsure&&nextOn(p.born,t)?.in===0,dim=(who==='living'&&(p.dead||p.unsure))||(who==='gone'&&!p.dead),hit=q&&(p.name+' '+p.nick).toLowerCase().includes(q);
+  const range=p.dead&&p.born.y&&p.died.y,l1=range?`${p.born.y} to ${p.died.y}`:bornLine(p)||(p.dead?'':'Birthday not added'),l2=[p.gender?esc(p.gender):ph('f-sex','Add gender'),p.dead?(a?`remembered, aged ${a}`:'remembered'):bd?`birthday today${a?', '+a:''}`:a&&`age ${a}`].filter(Boolean).join(', ').replace(/^[a-z]/,c=>c.toUpperCase()),l3=p.dead&&!range?(show(p.died)?'Died '+esc(show(p.died)):ph('f-died-d','Add date of passing')):'';
+  return`<button class="p${p.dead?' gone':''}${bd?' today':''}${dim?' dim':''}${hit?' hit':''}" data-id="${esc(p.id)}" style="left:${o.x-W/2}px;top:${o.y}px">${p.unsure?'':flower(p.dead)}<b>${p.name===NONAME?ph('f-name','Add name')||NONAME:esc(p.name)}</b>${[l1,l2,l3].filter(Boolean).map(l=>`<span>${l}</span>`).join('')}</button>${example||!edit?'':`<button class="plus" data-plus="${esc(p.id)}" style="left:${o.x-22}px;top:${o.y+H-22}px" aria-label="Add a branch to ${esc(p.name)}"><i>+</i></button>`}`}).join('');
+ scale();
+}
+function fitZoom(floor){const v=$('view');return L?Math.max(floor,Math.min(1,(v.clientWidth-4)/L.w)):1}
+function scale(){if(!L)return;const z=zoom||fitZoom(.85),v=$('view'),first=!v.dataset.ok;$('stage').style.transform=`scale(${z})`;$('stage').style.width=L.w+'px';$('size').style.width=L.w*z+'px';$('size').style.height=L.h*z+'px';if(first){v.dataset.ok=1;v.scrollLeft=(L.w*z-v.clientWidth)/2}}
+function zoomTo(z){const v=$('view'),o=zoom||fitZoom(.85),cx=(v.scrollLeft+v.clientWidth/2)/o,cy=(v.scrollTop+v.clientHeight/2)/o;zoom=Math.min(1.6,Math.max(.2,z));scale();v.scrollLeft=cx*zoom-v.clientWidth/2;v.scrollTop=cy*zoom-v.clientHeight/2}
+
+/* ---------- page ---------- */
+function drawDates(){
+ const ev=events(),cel=ev.filter(e=>e.kind!=='memory'&&!e.p.unsure).slice(0,3);
+ $('next').innerHTML=cel.map(e=>`<li><button data-id="${esc(e.p.id)}"><span class="day"><b>${e.d}</b>${MON[e.m-1].slice(0,3)}</span><span class="nm">${esc(e.text[0])}<small>${esc(e.text[1])}</small></span><span>${inDays(e.in)}</span></button></li>`).join('');
+ const list=ev.filter(e=>kind==='all'||e.kind===kind),g=[];
+ list.forEach(e=>{const k=MON[e.m-1]+' '+e.y;if(g.at(-1)?.k!==k)g.push({k,v:[]});g.at(-1).v.push(e)});
+ $('months').innerHTML=g.map(m=>`<section><h3>${m.k}</h3><ul>${m.v.map(e=>`<li><button data-id="${esc(e.p.id)}"><span class="num">${e.d}</span><span class="nm">${esc(e.text[0])}<small>${esc(e.text[1])}${e.in<31?'. '+inDays(e.in):''}</small></span></button></li>`).join('')}</ul></section>`).join('')||`<p>${P.length?'No dates here yet. A day and month are needed for each one.':''}</p>`;
+}
+function render(){
+ const live=P.filter(p=>!p.dead&&!p.unsure).length,uns=P.filter(p=>p.unsure).length;drawTree();drawDates();
+ if(P.length)$('count').textContent=`${P.length} ${P.length===1?'person':'people'} across ${new Set(Object.values(L.pos).map(o=>o.g)).size} generation${L.h<300?'':'s'}: ${live} living, ${P.length-live-uns} remembered${uns?`, ${uns} to confirm`:''}.`;
+}
+const note=t=>{$('note').hidden=!t;$('noteText').textContent=t||''};
+let tt;function toast(text,undo){const b=$('toast');b.hidden=false;b.textContent=text;if(undo){const u=document.createElement('button');u.textContent='Undo';u.onclick=()=>{b.hidden=true;undo()};b.append(u)}clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,undo?12000:5000)}
+const link=id=>`<button data-id="${esc(id)}">${esc(nm(id))}</button>`;
+function person(id){
+ const p=by(id);if(!p)return;const a=ageText(p),cs=couplesOf(id),k=kids(id),sib=P.filter(q=>q.id!==id&&q.parents.some(x=>p.parents.includes(x))),nb=!p.dead&&!p.unsure&&nextOn(p.born);
+ const cp=c=>{const y=years(c.date,now()),both=![p,by(other(c,id))].some(q=>q.dead||q.unsure);return link(other(c,id))+`<small>${c.status==='married'&&!show(c.date)?'Married '+ph(`c${cs.indexOf(c)}-d`,'Add wedding date','button'):c.status==='married'?'Married'+(show(c.date)?' '+show(c.date):'')+(y&&y.n>0&&both?`, ${y.about?'about ':''}${y.n} years`:''):c.status==='partners'?'Partners'+(show(c.date)?' since '+show(c.date):''):'Separated'}</small>`};
+ const rows=[['Nickname',esc(p.nick)||ph('f-nick','Add nickname','button')],['Gender',p.gender||ph('f-sex','Add gender','button')],['Born',bornLine(p,'button')||'Not added yet'],['Status',p.unsure?'Living or passed away, not confirmed yet':''],[p.dead?'Passed away':'Age',p.dead?(esc(show(p.died))||ph('f-died-d','Add date of passing','button')||'Date not added')+(a?`<small>Aged ${a}</small>`:''):a],['Next birthday',nb?`${nb.d} ${MON[nb.m-1]} ${nb.y}<small>${inDays(nb.in)}</small>`:''],['Partner',cs.map(cp).join('')],['Parents',p.parents.filter(by).map(link).join('')+(p.parents.filter(by).length<2&&!example&&edit?`<button class="ph" data-do="parent">Add ${p.parents.filter(by).length?'other parent':'parents'}</button>`:'')],['Siblings',sib.map(q=>link(q.id)).join('')],['Children',k.map(q=>link(q.id)).join('')],['Notes',esc(p.note)||ph('f-note','Add a note','button')]].filter(r=>r[1]);
+ $('dlg').innerHTML=`<h2 id="dt">${esc(p.name)}</h2>${p.name===NONAME?ph('f-name','Add name','button'):''}<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${example?'<p>This is an example person. Add your own first relative and the examples disappear.</p>':edit?`<div class="row"><button class="main" data-do="edit">Edit</button><button data-do="child">Add child</button><button data-do="partner">Add partner</button>${p.parents.filter(by).length<2?'<button data-do="parent">Add parent</button>':''}${p.parents.filter(by).length?'<button data-do="sibling">Add sibling</button>':''}</div>`:''}<div class="row"><button data-do="close">Close</button>${example||!edit?'':'<button class="bad" data-do="remove">Remove</button>'}</div>`;
+ $('dlg').dataset.id=id;draft=null;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+}
+ // what can grow from this person
+function branch(id){const p=by(id),q=p.parents.filter(by),m=couplesOf(id).find(c=>c.status!=='separated'),o=[['child','Son or daughter',m?'With '+nm(other(m,id)):''],['partner',m?'Another husband, wife or partner':'Husband, wife or partner','']];
+ if(q.length)o.push(['sibling','Brother or sister','']);if(q.length<2)o.push(['parent',q.length?'Other parent':'Father or mother','']);
+ $('dlg').innerHTML=`<h2 id="dt">Add to ${esc(p.name)}</h2><div class="pick">${o.map(x=>`<button data-do="${x[0]}">${x[1]}${x[2]?`<small>${esc(x[2])}</small>`:''}</button>`).join('')}</div><div class="row"><button data-do="edit">Edit ${p.name===NONAME?'this person':'their details'}</button><button data-do="close">Cancel</button></div>`;
+ $('dlg').dataset.id=id;draft=null;if(!$('dlg').open)$('dlg').showModal()}
+const blank=()=>({id:null,name:'',nick:'',gender:'',born:{},dead:false,unsure:false,died:{},parents:['',''],partners:[],childOf:null,note:''});
+const opts=(sel,skip)=>'<option value="">Not in the tree</option>'+[...P].filter(p=>!skip.has(p.id)).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.name)}${p.born.y?` (${p.born.y})`:''}</option>`).join('');
+const dmy=(id,o,what)=>`<div class="dmy"><input id="${id}-d" inputmode="numeric" placeholder="Day" aria-label="${what} day" value="${esc(o.d)}"><select id="${id}-m" aria-label="${what} month"><option value="">Month</option>${MON.map((m,i)=>`<option value="${i+1}"${+o.m===i+1?' selected':''}>${m}</option>`).join('')}</select><input id="${id}-y" inputmode="numeric" placeholder="Year" aria-label="${what} year" value="${esc(o.y)}"></div>`;
+function form(){
+ const f=draft,ex=example?[]:P,skip=new Set(f.id?[f.id,...below(f.id)]:[]),me=new Set(f.id?[f.id]:[]);if(example)P.forEach(p=>{skip.add(p.id);me.add(p.id)});
+ $('dlg').innerHTML=`<form id="pf" novalidate><h2 id="dt">${f.id?'Edit '+esc(nm(f.id)):f.childOf?'Add a parent of '+esc(nm(f.childOf)):'Add a relative'}</h2>
+<label>Full name<input id="f-name" value="${f.name===NONAME?'':esc(f.name)}" autocomplete="off"></label><label>Nickname<input id="f-nick" value="${esc(f.nick)}" autocomplete="off"></label>
+<label>Gender<select id="f-sex"><option value="">Not added</option>${SEX.map(x=>`<option${x===f.gender?' selected':''}>${x}</option>`).join('')}</select></label>
+<fieldset><legend>Born</legend>${dmy('f-born',f.born,'Birth')}<small>Leave blank any part you don't know.</small></fieldset><label>Status<select id="f-life">${[['living','Living'],['gone','Has passed away'],['unsure','Not confirmed']].map(x=>`<option value="${x[0]}"${x[0]===(f.dead?'gone':f.unsure?'unsure':'living')?' selected':''}>${x[1]}</option>`).join('')}</select></label>
+<fieldset id="diedBox"${f.dead?'':' hidden'}><legend>Passed away</legend>${dmy('f-died',f.died,'Death')}</fieldset>
+${ex.length?`<fieldset><legend>Parents</legend><div class="two"><select id="f-p0" aria-label="First parent">${opts(f.parents[0],skip)}</select><select id="f-p1" aria-label="Second parent">${opts(f.parents[1],skip)}</select></div></fieldset>
+<fieldset><legend>Husband, wife or partner</legend>${f.partners.map((c,i)=>`<div class="two"><select id="c${i}-o" aria-label="Partner">${opts(c.other,me)}</select><select id="c${i}-s" aria-label="Relationship">${[['married','Married'],['partners','Partners'],['separated','Separated']].map(s=>`<option value="${s[0]}"${s[0]===c.status?' selected':''}>${s[1]}</option>`).join('')}</select></div><label>Wedding date${dmy('c'+i,c.date,'Wedding')}</label>`).join('')}<button type="button" data-do="more">${f.partners.length?'Add another partner':'Choose a partner'}</button></fieldset>`:''}
+<label>Notes<textarea id="f-note" rows="2">${esc(f.note)}</textarea></label><p class="err" id="err" role="alert"></p>
+<div class="row"><button class="main" id="save">Save</button>${f.kind==='child'||f.kind==='sibling'?'<button type="button" data-do="again">Save and add another</button>':''}<button type="button" data-do="close">Cancel</button></div></form>`;
+ if(!$('dlg').open)$('dlg').showModal();
+}
+const rd=id=>({y:$(id+'-y').value.trim(),m:$(id+'-m').value,d:$(id+'-d').value.trim()});
+function take(){const f=draft;if(!f||!$('pf'))return;f.name=$('f-name').value;f.nick=$('f-nick').value;f.gender=$('f-sex').value;f.note=$('f-note').value;f.born=rd('f-born');f.dead=$('f-life').value==='gone';f.unsure=$('f-life').value==='unsure';f.died=rd('f-died');if($('f-p0')){f.parents=[$('f-p0').value,$('f-p1').value];f.partners.forEach((c,i)=>{c.other=$(`c${i}-o`).value;c.status=$(`c${i}-s`).value;c.date=rd('c'+i)})}}
+function badDate(o,what){for(const k of['y','m','d'])if(o[k]&&!num(o[k]))return`Check the ${what}: use numbers only.`;const q=dt(o),t=now();
+ if(q.d&&!q.m)return`Add the month for the ${what}.`;if(q.d&&q.d>new Date(Date.UTC(q.y||2000,q.m,0)).getUTCDate())return`The ${what} doesn't exist in the calendar.`;
+ if(q.y&&(q.y<1500||q.y>t.y||(q.y===t.y&&q.m&&utc(q.y,q.m,q.d||1)>utc(t.y,t.m,t.d))))return`The ${what} needs a full year, and can't be in the future.`;return''}
+const body=p=>{const{id,...r}=p;return r};
+const newId=()=>db.collection('people').doc().id;
+async function save(again){
+ take();const f=draft,ps=[...new Set(f.parents.filter(Boolean))],cs=f.partners.filter(c=>c.other);
+ let e=f.name.trim()||nm(f.id)===NONAME?'':'Add a name.';e||=badDate(f.born,'birth date');if(f.dead)e||=badDate(f.died,'date of death');cs.forEach(c=>e||=badDate(c.date,'wedding date'));
+ if(!e&&f.dead){const a=years(f.born,f.died);if(a&&a.n<0)e='The date of death is before the birth date.'}
+ if(!e&&new Set(cs.map(c=>c.other)).size<cs.length)e='The same partner is listed twice.';if(!e&&cs.some(c=>ps.includes(c.other)))e='A parent can\'t also be the partner.';
+ if(e){$('err').textContent=e;return}
+ $('save').disabled=true;$('save').textContent='Saving…';
+ const id=f.id||newId(),p=clean(id,{...f,name:f.name.trim(),nick:f.nick.trim(),parents:ps,died:f.dead?f.died:{}});
+ try{await db.doc('people/'+id).set(body(p));
+  for(const c of cs){c.id||=db.collection('couples').doc().id;await db.doc('couples/'+c.id).set(body(cleanC(c.id,{a:id,b:c.other,date:c.date,status:c.status})))}
+  if(f.id)for(const c of C.filter(c=>(c.a===id||c.b===id)&&by(other(c,id))&&!cs.some(x=>x.id===c.id)))await db.doc('couples/'+c.id).delete();
+  if(f.childOf&&by(f.childOf))await db.doc('people/'+f.childOf).update({parents:[...by(f.childOf).parents.filter(by),id].slice(0,2)});
+  draft=null;if(again){start(f.kind,f.from)}else $('dlg').close();toast(`${p.name} saved.`)
+ }catch(x){f.id=f.id||null;if($('save')){$('save').disabled=false;$('save').textContent='Save';$('err').textContent=x?.code==='invalid_argument'?'You can view this tree but not change it. Ask the owner for Contributor access.':'That did not save. Check your connection and try again.'}}
+}
+async function remove(id){
+ const p=by(id),cs=C.filter(c=>c.a===id||c.b===id),ks=kids(id).map(k=>({id:k.id,parents:[...k.parents]}));
+ try{for(const k of ks)await db.doc('people/'+k.id).update({parents:k.parents.filter(x=>x!==id)});for(const c of cs)await db.doc('couples/'+c.id).delete();await db.doc('people/'+id).delete();$('dlg').close();
+  toast(`${p.name} removed.`,async()=>{try{await db.doc('people/'+id).set(body(p));for(const c of cs)await db.doc('couples/'+c.id).set(body(c));for(const k of ks)await db.doc('people/'+k.id).update({parents:k.parents})}catch{toast('Undo did not finish. Check your connection.')}})
+ }catch{toast('That was not removed. You may only have view access.')}
+}
+function start(kind,id){
+ const p=by(id),f=blank(),mate=p&&couplesOf(id).find(c=>c.status!=='separated');
+ if(kind==='edit')Object.assign(f,structuredClone(p),{parents:[p.parents[0]||'',p.parents[1]||''],partners:couplesOf(id).map(c=>({id:c.id,other:other(c,id),status:c.status,date:{...c.date}}))});
+ if(kind==='child')f.parents=[id,mate?other(mate,id):''];
+ if(kind==='sibling')f.parents=[p.parents[0]||'',p.parents[1]||''];
+ if(kind==='partner')f.partners=[{other:id,status:'married',date:{}}];
+ if(kind==='parent'){f.childOf=id;const q=p.parents.find(by);if(q)f.partners=[{other:q,status:'married',date:{}}]}
+ f.kind=kind;f.from=id;draft=f;form();$('f-name').focus();
+}
+const fill=(id,f)=>{start('edit',id);const el=$(f);if(el){el.focus();el.scrollIntoView({block:'center'})}};
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')&&!draft)return $('dlg').close();const b=e.target.closest('button');if(!b)return;const id=$('dlg').dataset.id,d=b.dataset.do;
+ if(b.dataset.f)fill(id,b.dataset.f);else if(b.dataset.id)person(b.dataset.id);else if(d==='close'){draft=null;$('dlg').close()}else if(d==='again')save(true);else if(d==='more'){take();draft.partners.push({other:'',status:'married',date:{}});form()}
+ else if(d==='remove'){b.textContent='Tap again to remove';b.dataset.do='sure'}else if(d==='sure'){b.disabled=true;remove(id)}else if(d)start(d,id)});
+$('dlg').addEventListener('submit',e=>{e.preventDefault();save(false)});
+$('dlg').addEventListener('input',e=>{if(e.target.id==='f-life')$('diedBox').hidden=e.target.value!=='gone';take();hot?.snapshot(()=>({draft}))});
+$('dlg').addEventListener('close',()=>{draft=null});
+$('add').onclick=()=>start('new');
+for(const i of['stage','next','months'])$(i).addEventListener('click',e=>{if(moved)return;const a=e.target.closest('[data-plus]');if(a)return branch(a.dataset.plus);const f=e.target.closest('[data-f]'),b=e.target.closest('[data-id]');if(f)fill(f.dataset.p||b.dataset.id,f.dataset.f);else if(b)person(b.dataset.id)});
+const chips=(i,fn)=>$(i).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(i).children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)});
+chips('who',v=>{who=v;drawTree()});chips('kind',v=>{kind=v;drawDates()});
+$('find').oninput=()=>{drawTree();$('stage').querySelector('.hit')?.scrollIntoView({block:'nearest',inline:'center'})};
+$('in').onclick=()=>zoomTo((zoom||fitZoom(.85))*1.2);$('out').onclick=()=>zoomTo((zoom||fitZoom(.85))/1.2);$('fit').onclick=()=>zoomTo(fitZoom(.2));
+let grab=null,moved=false;const V=$('view');
+V.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0)grab=[e.clientX,e.clientY,V.scrollLeft,V.scrollTop]});
+addEventListener('pointermove',e=>{if(!grab)return;const x=e.clientX-grab[0],y=e.clientY-grab[1];if(Math.abs(x)+Math.abs(y)>6)moved=true;if(moved){V.classList.add('drag');V.scrollLeft=grab[2]-x;V.scrollTop=grab[3]-y}});
+addEventListener('pointerup',()=>{grab=null;V.classList.remove('drag');setTimeout(()=>moved=false)});
+const ro=new ResizeObserver(()=>{scale();leaves()});ro.observe(V);
+let day=JSON.stringify(now());setInterval(()=>{const d=JSON.stringify(now());if(d!==day){day=d;render()}},6e4);
+
+/* narra branch behind the title */
+function leaves(){const s=$('branch'),w=s.clientWidth,h=s.clientHeight;let o='';
+ const twig=(x,y,a,n,z)=>{let t=`<path d="M0 0Q${n*10} -14 ${n*21} 0" stroke="#7d5632" stroke-width="4" fill="none"/>`;for(let i=1;i<=n;i++)for(const k of[-1,1])t+=`<path d="M0 0C9 -13 27 -12 36 0C27 9 9 10 0 0Z" fill="${(i+k)%3?'#2f7a4a':'#3f9159'}" transform="translate(${i*20} ${-7*Math.sin(i/n*3)}) rotate(${k*58})"/>`;o+=`<g transform="translate(${x} ${y}) rotate(${a}) scale(${z})">${t}</g>`};
+ const bloom=(x,y,z)=>o+=`<g transform="translate(${x} ${y}) scale(${z})">${[0,72,144,216,288].map(a=>`<ellipse rx="6" ry="9" cy="-8" transform="rotate(${a})" fill="#ffc928"/>`).join('')}<circle r="3.5" fill="#a8480f"/></g>`;
+ for(let x=-20,i=0;x<w+40;x+=92,i++){twig(x,-8,[62,40,78,50][i%4],[5,4,6,4][i%4]-(w<640?2:0),.85);bloom(x+34,[18,30,12,24][i%4],.9);bloom(x+54,[34,12,26,10][i%4],.7)}
+ for(let x=10,i=0;x<w+40;x+=120,i++){twig(x,h+8,[-50,-72,-38][i%3],3,.8)}
+ s.innerHTML=`<g opacity=".5">${o}</g>`}
+leaves();
+
+/* ---------- records ---------- */
+const hot=window.claude?.hot;
+function got(){
+ if(!gp||!gc)return;const ps=gp.docs.map(d=>clean(d.id,d.data()));
+ if(!ps.length&&gp.metadata?.fromCache)return;ready=true;
+ const was=example;example=!ps.length;if(was!==example)delete V.dataset.ok;P=example?EX.p:ps;C=example?EX.c:gc.docs.map(d=>cleanC(d.id,d.data()));
+ note(example&&edit?NEW:'');render();
+ if($('dlg').open&&!draft&&!by($('dlg').dataset.id))$('dlg').close();
+}
+let gp=null,gc=null;const NEW='You are looking at an example family. Add your first relative and it is replaced by your own.';
+const access=ok=>{edit=ok;$('add').hidden=!ok;$('add').disabled=!ok;if(ready){note(example&&ok?NEW:'');render()}};
+const slow=setTimeout(()=>{if(!ready)note('The family records are taking a while to open.')},1e4);
+const fail=()=>{clearTimeout(slow);if(ready)note('The connection to the family records was lost. Reload the page to see the latest.');else{$('count').textContent='The family records could not be opened.';note('Reload the page to try again.')}};
+const DATA={"p":[["amelie-lopez",{"born":{"d":20,"m":8,"y":1987},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Amelie Crislyd S Lopez","nick":"","note":"","parents":["lydia-lopez","criscencio-lopez"]}],["arya-avenido",{"born":{"d":25,"m":6,"y":2022},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Arya Avenido","nick":"","note":"","parents":["amelie-lopez","mark-avenido"]}],["bernadette-santiago",{"born":{"d":2,"m":1,"y":1989},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Bernadette Santiago","nick":"","note":"","parents":["emelita-cruz","jun-avila"]}],["bernadette-spouse",{"born":{"d":null,"m":null,"y":null},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"","name":"","nick":"","note":"","parents":[],"unsure":true}],["beth-andrada",{"born":{"d":4,"m":4,"y":1964},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Liberty Andrada Santiago","nick":"Beth","note":"","parents":[]}],["caelie-avenido",{"born":{"d":15,"m":7,"y":2023},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Caelie Avenido","nick":"","note":"","parents":["amelie-lopez","mark-avenido"]}],["carmela-cruz",{"born":{"d":5,"m":2,"y":1995},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Carmela Cruz","nick":"","note":"","parents":["emelita-cruz","emelita-spouse"]}],["conrad-garcia",{"born":{"d":20,"m":4,"y":1999},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Conrad Adrian S Garcia","nick":"","note":"","parents":["irenea-garcia","edwin-garcia"]}],["conrado-santiago",{"born":{"d":22,"m":8,"y":1935},"dead":true,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Conrado Cruz Santiago","nick":"","note":"","parents":[],"sort":0,"unsure":false}],["criscencio-lopez",{"born":{"d":18,"m":9,"y":1957},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Cresencio Santiago Lopez","nick":"","note":"","parents":[]}],["cristel-santiago",{"born":{"d":8,"m":2,"y":1987},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Cristel Leocadio Filomena Santiago","nick":"","note":"","parents":[]}],["dulet-santiago",{"born":{"d":null,"m":null,"y":null},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Dulet Hipolito-Santiago","nick":"","note":"","parents":[]}],["dwight-matoto",{"born":{"d":null,"m":null,"y":null},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Dwight R Matoto","nick":"","note":"","parents":[]}],["dwight-matoto-jr",{"born":{"d":10,"m":11,"y":null},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Dwight S Matoto Jr.","nick":"","note":"","parents":["gloria-matoto","dwight-matoto"],"sort":800351}],["edwin-garcia",{"born":{"d":12,"m":5,"y":1966},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Edwin C Garcia","nick":"","note":"","parents":[]}],["eisenhower-matoto",{"born":{"d":13,"m":3,"y":1997},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Eisenhower S Matoto","nick":"","note":"","parents":["gloria-matoto","dwight-matoto"]}],["emelita-cruz",{"born":{"d":31,"m":8,"y":1963},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Emelita Villacan Santiago-Cruz","nick":"","note":"","parents":["conrado-santiago","feliza-santiago"],"sort":784800}],["emelita-spouse",{"born":{"d":null,"m":null,"y":null},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Salvador Pablo Cruz","nick":"","note":"","parents":[],"unsure":false}],["eva-santiago",{"born":{"d":4,"m":6,"y":1955},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Eva Arnibal Saavedra-Santiago","nick":"","note":"","parents":[]}],["feliza-santiago",{"born":{"d":23,"m":8,"y":1935},"dead":true,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Feliza Gatdula Villacan-Santiago","nick":"","note":"","parents":[],"sort":0,"unsure":false}],["francisco-santiago",{"born":{"d":24,"m":7,"y":1958},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Francisco Villacan Santiago","nick":"","note":"","parents":["conrado-santiago","feliza-santiago"]}],["gloria-matoto",{"born":{"d":22,"m":6,"y":1965},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Gloria Villacan Santiago-Matoto","nick":"","note":"","parents":["conrado-santiago","feliza-santiago"]}],["irenea-garcia",{"born":{"d":8,"m":7,"y":1971},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Irenea V Santiago-Garcia","nick":"","note":"Twin of Ireneo","parents":["conrado-santiago","feliza-santiago"],"sort":786501}],["ireneo-santiago",{"born":{"d":8,"m":7,"y":1971},"dead":true,"died":{"d":19,"m":5,"y":2022},"gender":"Male","name":"Ireneo V Santiago","nick":"","note":"Twin of Irenea","parents":["conrado-santiago","feliza-santiago"],"sort":786500}],["jairon-santiago",{"born":{"d":17,"m":8,"y":2021},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Jairon James F Santiago","nick":"","note":"","parents":["teoderic-santiago","cristel-santiago"]}],["james-cabang",{"born":{"d":10,"m":12,"y":2012},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"James Cabang","nick":"","note":"","parents":["teobethlyn-cabang","neil-cabang"]}],["jeric-cruz",{"born":{"d":23,"m":10,"y":1998},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Jeric Cruz","nick":"","note":"","parents":["emelita-cruz","emelita-spouse"]}],["joanna-santiago",{"born":{"d":18,"m":8,"y":2011},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Joanna Mae D Santiago","nick":"","note":"","parents":["ren-santiago","michelle-diaz"]}],["johnchris-santiago",{"born":{"d":23,"m":12,"y":2009},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Johnchris F Santiago","nick":"","note":"","parents":["teoderic-santiago","cristel-santiago"]}],["jun-avila",{"born":{"d":null,"m":null,"y":null},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Jun Avila","nick":"","note":"","parents":[],"unsure":true}],["karen-celetaria",{"born":{"d":13,"m":11,"y":null},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Karen Celetaria","nick":"","note":"","parents":[]}],["katrina-santiago",{"born":{"d":null,"m":3,"y":1992},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Katrina Patricia Santiago","nick":"","note":"Twin of Sandy","parents":["emelita-cruz","jun-avila"]}],["katrina-spouse",{"born":{"d":null,"m":null,"y":null},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"","name":"","nick":"","note":"","parents":[],"unsure":true}],["kristen-lopez",{"born":{"d":25,"m":12,"y":1988},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Kristen Grace Lopez","nick":"","note":"","parents":["lydia-lopez","criscencio-lopez"]}],["lord-santiago",{"born":{"d":18,"m":7,"y":1999},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Lord N Santiago","nick":"","note":"","parents":["francisco-santiago","susana-santiago"]}],["luna-lopez",{"born":{"d":3,"m":6,"y":2025},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Luna Amari B Lopez","nick":"","note":"","parents":["vero-lopez","steffi-lopez"]}],["lyca-cabang",{"born":{"d":10,"m":9,"y":2009},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Lyca Cabang","nick":"","note":"","parents":["teobethlyn-cabang","neil-cabang"]}],["lydia-lopez",{"born":{"d":20,"m":3,"y":1957},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Lydia Veronica Villacan Santiago-Lopez","nick":"","note":"","parents":["conrado-santiago","feliza-santiago"]}],["marites-antonio",{"born":{"d":26,"m":11,"y":1970},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Marites Cabuhat Antonio Santiago","nick":"","note":"","parents":[]}],["mark-avenido",{"born":{"d":25,"m":4,"y":1983},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Mark Francis Avenido","nick":"","note":"","parents":[]}],["mark-justin-santiago",{"born":{"d":27,"m":5,"y":2010},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Mark Justin Diaz Santiago","nick":"","note":"","parents":["ren-santiago","michelle-diaz"]}],["mary-clare-santiago",{"born":{"d":25,"m":9,"y":2015},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Mary Clare F Santiago","nick":"","note":"","parents":["teoderic-santiago","cristel-santiago"]}],["michelle-diaz",{"born":{"d":17,"m":3,"y":1990},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Michelle Aton Diaz","nick":"","note":"","parents":[]}],["michelle-matoto",{"born":{"d":21,"m":10,"y":1991},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Michelle S Matoto","nick":"","note":"","parents":["gloria-matoto","dwight-matoto"]}],["michelle-panis",{"born":{"d":4,"m":7,"y":1979},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Michelle Panis","nick":"","note":"","parents":[]}],["millicent-mendoza",{"born":{"d":6,"m":7,"y":1994},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Millicent Joy Cruz Mendoza","nick":"","note":"","parents":[]}],["neil-cabang",{"born":{"d":null,"m":null,"y":null},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Neil Jimson Cabang","nick":"","note":"","parents":[]}],["nezilyn-cabang",{"born":{"d":10,"m":4,"y":2018},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Nezilyn Cabang","nick":"","note":"","parents":["teobethlyn-cabang","neil-cabang"]}],["ren-santiago",{"born":{"d":15,"m":11,"y":1987},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Ren Joseph V Santiago","nick":"","note":"","parents":["teodoro-santiago","beth-andrada"]}],["ren-santiago-jr",{"born":{"d":21,"m":4,"y":2014},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Ren Joseph D Santiago Jr.","nick":"","note":"","parents":["ren-santiago","michelle-diaz"]}],["rodolfo-santiago",{"born":{"d":21,"m":1,"y":1960},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Rodolfo Villacan Santiago","nick":"","note":"","parents":["conrado-santiago","feliza-santiago"]}],["royd-santiago",{"born":{"d":12,"m":6,"y":1987},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"","name":"Ave Royd Saavedra Santiago","nick":"Royd","note":"","parents":["rodolfo-santiago","eva-santiago"]}],["sandra-santiago",{"born":{"d":20,"m":10,"y":2018},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Sandra Etisha Santiago","nick":"","note":"","parents":["shayneshine-santiago"]}],["sandy-mariano",{"born":{"d":null,"m":3,"y":1992},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Sandy Mariano","nick":"","note":"Twin of Katrina Patricia","parents":["emelita-cruz","jun-avila"]}],["sandy-spouse",{"born":{"d":null,"m":null,"y":null},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"","name":"","nick":"","note":"","parents":[],"unsure":true}],["scarlet-santiago",{"born":{"d":31,"m":12,"y":2018},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Scarlet Star M Santiago","nick":"","note":"","parents":["stevenford-santiago","millicent-mendoza"]}],["shayneshine-former-partner",{"born":{"d":null,"m":null,"y":null},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"","name":"","nick":"","note":"","parents":[],"unsure":true}],["shayneshine-santiago",{"born":{"d":9,"m":2,"y":1994},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Shayneshine N Santiago","nick":"","note":"","parents":["francisco-santiago","susana-santiago"],"sort":798000}],["sheila-garcia",{"born":{"d":31,"m":3,"y":1993},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Sheila Mae S Garcia","nick":"","note":"","parents":["irenea-garcia","edwin-garcia"]}],["steffi-lopez",{"born":{"d":28,"m":9,"y":1990},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Steffi Bautista Lopez","nick":"","note":"","parents":[]}],["stephanie-santiago",{"born":{"d":17,"m":4,"y":2013},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Stephanie Joyce M Santiago","nick":"","note":"","parents":["stevenford-santiago","millicent-mendoza"]}],["stevenford-santiago",{"born":{"d":27,"m":5,"y":1991},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Stevenford N Santiago","nick":"","note":"","parents":["francisco-santiago","susana-santiago"]}],["susana-santiago",{"born":{"d":15,"m":4,"y":1972},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Jesusana Cabang Novencido","nick":"Susana","note":"","parents":[]}],["teobethlyn-cabang",{"born":{"d":17,"m":10,"y":1993},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Teobethlyn V Santiago Cabang","nick":"","note":"","parents":["teodoro-santiago","beth-andrada"]}],["teoderic-santiago",{"born":{"d":9,"m":7,"y":1986},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Teoderic John A Santiago","nick":"","note":"","parents":["teodoro-santiago","beth-andrada"]}],["teoderic-santiago-jr",{"born":{"d":15,"m":8,"y":2013},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Teoderic F Santiago Jr.","nick":"","note":"","parents":["teoderic-santiago","cristel-santiago"]}],["teodoro-santiago",{"born":{"d":7,"m":1,"y":1966},"dead":true,"died":{"d":31,"m":7,"y":2005},"gender":"Male","name":"Teodoro Villacan Santiago","nick":"Doro","note":"","parents":["conrado-santiago","feliza-santiago"]}],["thea-santiago",{"born":{"d":3,"m":10,"y":1998},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Thea Marie A Santiago","nick":"","note":"","parents":["ireneo-santiago","marites-antonio"]}],["tricia-santiago",{"born":{"d":28,"m":12,"y":2003},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Female","name":"Tricia Marielle A Santiago","nick":"","note":"","parents":["ireneo-santiago","marites-antonio"]}],["vero-lopez",{"born":{"d":22,"m":9,"y":1990},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Vero Kriz Lopez","nick":"","note":"","parents":["lydia-lopez","criscencio-lopez"]}],["wilfredo-santiago",{"born":{"d":13,"m":10,"y":1961},"dead":false,"died":{"d":null,"m":null,"y":null},"gender":"Male","name":"Wilfredo Villacan Santiago","nick":"","note":"","parents":["conrado-santiago","feliza-santiago"]}]],"c":[["amelie-mark",{"a":"amelie-lopez","b":"mark-avenido","date":{"d":5,"m":2,"y":2016},"status":"married"}],["bernadette-spouse",{"a":"bernadette-santiago","b":"bernadette-spouse","date":{"d":null,"m":null,"y":null},"status":"married"}],["conrado-feliza",{"a":"conrado-santiago","b":"feliza-santiago","date":{"d":20,"m":5,"y":null},"status":"married"}],["emelita-cruz-emelita-spouse",{"a":"emelita-cruz","b":"emelita-spouse","date":{"d":null,"m":null,"y":null},"status":"married"}],["emelita-jun",{"a":"emelita-cruz","b":"jun-avila","date":{"d":null,"m":null,"y":null},"status":"separated"}],["francisco-santiago-susana-santiago",{"a":"francisco-santiago","b":"susana-santiago","date":{"d":3,"m":4,"y":1991},"status":"married"}],["gloria-matoto-dwight-matoto",{"a":"gloria-matoto","b":"dwight-matoto","date":{"d":null,"m":null,"y":null},"status":"married"}],["irenea-garcia-edwin-garcia",{"a":"irenea-garcia","b":"edwin-garcia","date":{"d":10,"m":11,"y":1992},"status":"married"}],["ireneo-santiago-marites-antonio",{"a":"ireneo-santiago","b":"marites-antonio","date":{"d":20,"m":6,"y":1998},"status":"married"}],["katrina-spouse",{"a":"katrina-santiago","b":"katrina-spouse","date":{"d":null,"m":null,"y":null},"status":"married"}],["lydia-lopez-criscencio-lopez",{"a":"lydia-lopez","b":"criscencio-lopez","date":{"d":16,"m":11,"y":1986},"status":"married"}],["michelle-karen",{"a":"michelle-matoto","b":"karen-celetaria","date":{"d":null,"m":null,"y":null},"status":"partners"}],["ren-michelle",{"a":"ren-santiago","b":"michelle-diaz","date":{"d":null,"m":null,"y":null},"status":"partners"}],["rodolfo-eva",{"a":"rodolfo-santiago","b":"eva-santiago","date":{"d":20,"m":5,"y":1984},"status":"married"}],["sandy-spouse",{"a":"sandy-mariano","b":"sandy-spouse","date":{"d":null,"m":null,"y":null},"status":"married"}],["shayneshine-former-partner",{"a":"shayneshine-santiago","b":"shayneshine-former-partner","date":{"d":null,"m":null,"y":null},"status":"separated"}],["sheila-michelle",{"a":"sheila-garcia","b":"michelle-panis","date":{"d":null,"m":null,"y":null},"status":"partners"}],["stevenford-millicent",{"a":"stevenford-santiago","b":"millicent-mendoza","date":{"d":null,"m":null,"y":null},"status":"married"}],["teobethlyn-neil",{"a":"teobethlyn-cabang","b":"neil-cabang","date":{"d":null,"m":null,"y":null},"status":"married"}],["teoderic-cristel",{"a":"teoderic-santiago","b":"cristel-santiago","date":{"d":12,"m":2,"y":2012},"status":"married"}],["teodoro-santiago-beth-andrada",{"a":"teodoro-santiago","b":"beth-andrada","date":{"d":null,"m":null,"y":null},"status":"married"}],["vero-steffi",{"a":"vero-lopez","b":"steffi-lopez","date":{"d":null,"m":null,"y":null},"status":"married"}],["wilfredo-santiago-dulet-santiago",{"a":"wilfredo-santiago","b":"dulet-santiago","date":{"d":null,"m":null,"y":null},"status":"married"}]]};
+clearTimeout(slow);$('add').hidden=true;edit=false;
+const snap=a=>({docs:a.map(([id,d])=>({id,data:()=>d}))});gp=snap(DATA.p);gc=snap(DATA.c);got();
+}
+</script></body></html>
