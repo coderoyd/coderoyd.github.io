@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#c9e2a5,#10271b);--deep:light-dark(#1d5a37,#0a1c13);--card:light-dark(#fff,#1f4430);--gone:light-dark(#e4efd3,#173323);--ink:light-dark(#12301e,#eef7e2);--soft:light-dark(#3d5a45,#b4cdb3);--bark:light-dark(#6a4427,#a87b53);--gold:#ffc928;--line:light-dark(#8fb16b,#3b6249);--bad:light-dark(#a3201c,#ffb0a6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fbf6ea,#10271b);--deep:light-dark(#1d5a37,#0a1c13);--card:light-dark(#fff,#1f4430);--gone:light-dark(#e3ecd2,#173323);--ink:light-dark(#12301e,#eef7e2);--soft:light-dark(#3d5a45,#b4cdb3);--bark:light-dark(#6a4427,#a87b53);--gold:#ffc928;--line:light-dark(#8fb16b,#3b6249);--bad:light-dark(#a3201c,#ffb0a6)}
 *{box-sizing:border-box;min-width:0}
 html{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -38,8 +37,6 @@ small{font-size:14px;font-weight:400;display:block;color:var(--soft)}
 input,select,textarea{font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--gold);color:#2b2200}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{background:var(--gold);color:#2b2200}}
 #view{overflow:auto;max-height:920px;min-height:300px;border-block:2px solid var(--line);cursor:grab;touch-action:pan-x pan-y}
 #view.drag{cursor:grabbing;user-select:none}
 #size{position:relative;margin:auto}
@@ -47,6 +44,7 @@ input,select,textarea{font-size:16px;min-height:44px;border:1.5px solid var(--li
 #stage svg{position:absolute;inset:0;overflow:visible}
 .ph{font:600 14px/1.3 Figtree,sans-serif;color:var(--ink);border:1.5px dashed var(--bark);border-radius:7px;padding:0 6px;background:light-dark(#fff3c4,#4b4416);display:inline-block;min-height:0;cursor:pointer}
 .plus{position:absolute;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}.plus i{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2b2200;font:800 22px/29px Gabarito,sans-serif;text-align:center}
+.fold{position:absolute;height:44px;padding:0;border:0;background:none;transform:translateX(-50%);display:grid;place-items:center;white-space:nowrap}.fold span{font-size:14px;line-height:28px;border-radius:15px;padding:0 13px;border:1.5px solid var(--bark);background:var(--card)}.fold[aria-expanded=false] span{background:var(--deep);color:#fff;border-color:var(--deep)}
 .pick{display:grid;gap:10px;margin-top:18px}.pick button{text-align:start;padding:12px 16px}
 .wed{position:absolute;width:50px;height:44px;padding:2px;font-size:13px}dd .ph{padding:4px 10px;margin:0 4px 4px 0}
 .p{position:absolute;width:184px;height:164px;padding:16px 10px 8px;border-radius:16px;border:2px solid var(--line);background:var(--card);text-align:center;font-weight:400;line-height:1.25;display:flex;flex-direction:column;justify-content:center;gap:3px}
@@ -85,6 +83,7 @@ fieldset{border:0;border-top:2px solid var(--line);padding:12px 0 0;margin:0;dis
 <div class="wrap bar"><h2>The tree</h2>
 <input id="find" type="search" placeholder="Find a name" aria-label="Find a name">
 <div class="chips" id="who"><button data-v="all" aria-pressed="true">Everyone</button><button data-v="living" aria-pressed="false">Living</button><button data-v="gone" aria-pressed="false">Remembered</button></div>
+<button id="all">Open all</button>
 <div class="chips"><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></div></div>
 <div id="view" tabindex="0" aria-label="Family tree, scrolls in both directions"><div id="size"><div id="stage"></div></div></div>
 <div class="wrap"><div class="bar"><h2>The next 12 months</h2>
@@ -141,7 +140,8 @@ function events(){
 
 /* ---------- layout ---------- */
 const W=184,H=164,GAP=56,SEP=34,ROW=268;
-function layout(){
+function layout(P,C){
+ const at=new Map(P.map(p=>[p.id,p])),by=i=>at.get(i),couplesOf=i=>C.filter(c=>(c.a===i||c.b===i)&&by(other(c,i)));
  const par={},root=i=>par[i]===i?i:(par[i]=root(par[i])),join=(a,b)=>par[root(a)]=root(b);
  P.forEach(p=>par[p.id]=p.id);const pars=p=>p.parents.filter(by);
  C.forEach(c=>by(c.a)&&by(c.b)&&join(c.a,c.b));P.forEach(p=>{const q=pars(p);if(q[1])join(q[0],q[1])});
@@ -172,23 +172,44 @@ function layout(){
  rows.forEach((r,g)=>g&&place(r,r.map(u=>aim(u,'down'))));
  const pos={},x0=Math.min(...us.map(u=>u.x-u.w/2))-40;
  us.forEach(u=>u.m.forEach(p=>pos[p.id]={x:u.x+off(u,p.id)-x0,y:46+u.g*ROW,g:u.g}));
- return{pos,w:Math.max(...us.map(u=>u.x+u.w/2))-x0+40,h:46+(rows.length-1)*ROW+H+40,links};
+ return{pos,w:Math.max(...us.map(u=>u.x+u.w/2))-x0+40,h:46+(rows.length-1)*ROW+H+64,links};
 }
+/* ---------- open and closed families: one switch for each set of parents ---------- */
+const fold={};let full=null; // fold[key]=true or false once someone taps; before that only the top generation is open
+const fam=p=>p.parents.filter(by).sort().join('|');
+const isOpen=k=>fold[k]??k.split('|').some(i=>full.pos[i]?.g===0);
+const query=()=>$('find').value.trim().toLowerCase(),match=(p,q)=>(p.name+' '+p.nick).toLowerCase().includes(q);
+function shown(){
+ const q=query(),found=new Set,up=p=>{const k=fam(p);if(k&&!found.has(k)){found.add(k);k.split('|').forEach(i=>up(by(i)))}};
+ if(q.length>1)P.forEach(p=>{if(match(p,q)){up(p);couplesOf(p.id).forEach(c=>up(by(other(c,p.id))))}});
+ const on=new Set(P.filter(p=>full.pos[p.id].g===0).map(p=>p.id));
+ for(let n=-1;n!==on.size;){n=on.size;
+  C.forEach(c=>{if(by(c.a)&&by(c.b)&&(on.has(c.a)||on.has(c.b)))on.add(c.a).add(c.b)});
+  P.forEach(p=>{const k=fam(p);if(!k)return;const ids=k.split('|');if(on.has(p.id))ids.forEach(i=>on.add(i));else if(ids.some(i=>on.has(i))&&(isOpen(k)||found.has(k)))on.add(p.id)})}
+ return on}
+const families=()=>{const m=new Map;P.forEach(p=>{const k=fam(p);if(k)m.set(k,[...(m.get(k)||[]),p])});return m};
+function flip(k,open){const v=$('view'),b=()=>[...$('stage').querySelectorAll('.fold')].find(x=>x.dataset.fold===k),x0=b().getBoundingClientRect().left;
+ fold[k]=open;if(!open&&query()){$('find').value=''}drawTree();const n=b();if(n){v.scrollLeft+=n.getBoundingClientRect().left-x0;n.focus({preventScroll:true})}}
 // a tappable gap: opens the edit form on the field named in data-f
 const ph=(f,t,tag='i')=>example||!edit?'':`<${tag} class="ph" data-f="${f}">${t}</${tag}>`;
 const bornLine=(p,tag)=>{const b=p.born,t=esc(show(b));return!t?ph('f-born-d','Add birthday',tag):!b.y?t+' '+ph('f-born-y','Add year',tag):!b.m||!b.d?t+' '+ph(b.m?'f-born-d':'f-born-m','Add day',tag):t};
 function drawTree(){
  const st=$('stage');if(!P.length){st.innerHTML='';L=null;return}
- L=layout();const{pos}=L,t=now(),th=g=>Math.max(1.75,3-g*.5);let s='';
+ full=layout(P,C);const on=shown(),V=P.filter(p=>on.has(p.id));L=layout(V,C.filter(c=>on.has(c.a)&&on.has(c.b)));const{pos}=L,t=now(),th=g=>Math.max(1.75,3-g*.5);let s='';
  for(const l of L.links){const k=pos[l.p.id],q=l.q.map(i=>pos[i]),next=q[1]&&Math.abs(q[0].x-q[1].x)<W+GAP+2;
   const x=next?(q[0].x+q[1].x)/2:q[0].x,y=next?q[0].y+H/2:q[0].y+H,b=q[0].y+H+8,e=k.y-6,h=(e-b)*.55;
   s+=`<path d="M${x} ${y}V${b}C${x} ${b+h} ${k.x} ${e-h} ${k.x} ${e}" stroke-width="${th(q[0].g)}"/>`}
- let r='',wb='';for(const c of C){const a=pos[c.a],b=pos[c.b];if(!a||!b)continue;const x=(a.x+b.x)/2,y=a.y+H/2,adj=Math.abs(a.x-b.x)<W+GAP+2;
+ let r='',wb='';
+ for(const[k,ks]of families()){const q=k.split('|').map(i=>pos[i]).filter(Boolean);if(!q.length)continue;const next=q[1]&&Math.abs(q[0].x-q[1].x)<W+GAP+2,x=next?(q[0].x+q[1].x)/2:q[0].x,y=q[0].y+H,hid=ks.filter(p=>!on.has(p.id)).length;
+  if(hid)s+=`<path d="M${x} ${next?y-H/2:y}V${y+26}" stroke-width="${th(q[0].g)}"/>`;
+  wb+=`<button class="fold" data-fold="${esc(k)}" aria-expanded="${!hid}" aria-label="${hid?'Show':'Hide'} the children of ${esc(k.split('|').map(nm).join(' and '))}" style="left:${x}px;top:${y+6}px"><span>${hid?`Show ${hid} ${hid===1?'child':'children'}`:'Hide'}</span></button>`}
+ $('all').textContent=[...families().keys()].every(isOpen)?'Close all':'Open all';
+ for(const c of C){const a=pos[c.a],b=pos[c.b];if(!a||!b)continue;const x=(a.x+b.x)/2,y=a.y+H/2,adj=Math.abs(a.x-b.x)<W+GAP+2;
   s+=adj?`<path d="M${a.x} ${y}H${b.x}" stroke-width="2" ${c.status==='separated'?'stroke-dasharray="6 6"':''}/>`:`<path d="M${a.x} ${a.y+H}Q${x} ${a.y+H+46} ${b.x} ${b.y+H}" stroke-width="2" stroke-dasharray="6 6"/>`;
   if(adj&&c.status==='married')r+=`<g fill="none" stroke="var(--bg)" stroke-width="7"><circle cx="${x-5}" cy="${y}" r="8"/><circle cx="${x+5}" cy="${y}" r="8"/></g><g fill="none" stroke="#e0a400" stroke-width="2.5"><circle cx="${x-5}" cy="${y}" r="8"/><circle cx="${x+5}" cy="${y}" r="8"/></g>${c.date.y?`<text x="${x}" y="${y-17}" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="600">${c.date.y}</text>`:''}`;
   if(adj&&c.status==='married'&&!c.date.y&&!example&&edit)wb+=`<button class="ph wed" data-f="c${couplesOf(c.a).indexOf(c)}-d" data-p="${esc(c.a)}" style="left:${x-25}px;top:${a.y+4}px" aria-label="Add wedding date">Add date</button>`}
- const q=$('find').value.trim().toLowerCase();
- st.innerHTML=`<svg width="${L.w}" height="${L.h}" aria-hidden="true"><g fill="none" stroke="var(--bark)" stroke-linecap="round">${s}</g>${r}</svg>`+wb+[...P].sort((a,b)=>pos[a.id].y-pos[b.id].y||pos[a.id].x-pos[b.id].x).map(p=>{const o=pos[p.id],a=ageText(p),bd=!p.dead&&!p.unsure&&nextOn(p.born,t)?.in===0,dim=(who==='living'&&(p.dead||p.unsure))||(who==='gone'&&!p.dead),hit=q&&(p.name+' '+p.nick).toLowerCase().includes(q);
+ const q=query();
+ st.innerHTML=`<svg width="${L.w}" height="${L.h}" aria-hidden="true"><g fill="none" stroke="var(--bark)" stroke-linecap="round">${s}</g>${r}</svg>`+wb+V.sort((a,b)=>pos[a.id].y-pos[b.id].y||pos[a.id].x-pos[b.id].x).map(p=>{const o=pos[p.id],a=ageText(p),bd=!p.dead&&!p.unsure&&nextOn(p.born,t)?.in===0,dim=(who==='living'&&(p.dead||p.unsure))||(who==='gone'&&!p.dead),hit=q&&match(p,q);
   const range=p.dead&&p.born.y&&p.died.y,l1=range?`${p.born.y} to ${p.died.y}`:bornLine(p)||(p.dead?'':'Birthday not added'),l2=[p.gender?esc(p.gender):ph('f-sex','Add gender'),p.dead?(a?`remembered, aged ${a}`:'remembered'):bd?`birthday today${a?', '+a:''}`:a&&`age ${a}`].filter(Boolean).join(', ').replace(/^[a-z]/,c=>c.toUpperCase()),l3=p.dead&&!range?(show(p.died)?'Died '+esc(show(p.died)):ph('f-died-d','Add date of passing')):'';
   return`<button class="p${p.dead?' gone':''}${bd?' today':''}${dim?' dim':''}${hit?' hit':''}" data-id="${esc(p.id)}" style="left:${o.x-W/2}px;top:${o.y}px">${p.unsure?'':flower(p.dead)}<b>${p.name===NONAME?ph('f-name','Add name')||NONAME:esc(p.name)}</b>${[l1,l2,l3].filter(Boolean).map(l=>`<span>${l}</span>`).join('')}</button>${example||!edit?'':`<button class="plus" data-plus="${esc(p.id)}" style="left:${o.x-22}px;top:${o.y+H-22}px" aria-label="Add a branch to ${esc(p.name)}"><i>+</i></button>`}`}).join('');
  scale();
@@ -207,7 +228,7 @@ function drawDates(){
 }
 function render(){
  const live=P.filter(p=>!p.dead&&!p.unsure).length,uns=P.filter(p=>p.unsure).length;drawTree();drawDates();
- if(P.length)$('count').textContent=`${P.length} ${P.length===1?'person':'people'} across ${new Set(Object.values(L.pos).map(o=>o.g)).size} generation${L.h<300?'':'s'}: ${live} living, ${P.length-live-uns} remembered${uns?`, ${uns} to confirm`:''}.`;
+ if(P.length)$('count').textContent=`${P.length} ${P.length===1?'person':'people'} across ${new Set(Object.values(full.pos).map(o=>o.g)).size} generation${full.h<300?'':'s'}: ${live} living, ${P.length-live-uns} remembered${uns?`, ${uns} to confirm`:''}.`;
 }
 const note=t=>{$('note').hidden=!t;$('noteText').textContent=t||''};
 let tt;function toast(text,undo){const b=$('toast');b.hidden=false;b.textContent=text;if(undo){const u=document.createElement('button');u.textContent='Undo';u.onclick=()=>{b.hidden=true;undo()};b.append(u)}clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,undo?12000:5000)}
@@ -259,7 +280,7 @@ async function save(again){
   for(const c of cs){c.id||=db.collection('couples').doc().id;await db.doc('couples/'+c.id).set(body(cleanC(c.id,{a:id,b:c.other,date:c.date,status:c.status})))}
   if(f.id)for(const c of C.filter(c=>(c.a===id||c.b===id)&&by(other(c,id))&&!cs.some(x=>x.id===c.id)))await db.doc('couples/'+c.id).delete();
   if(f.childOf&&by(f.childOf))await db.doc('people/'+f.childOf).update({parents:[...by(f.childOf).parents.filter(by),id].slice(0,2)});
-  draft=null;if(again){start(f.kind,f.from)}else $('dlg').close();toast(`${p.name} saved.`)
+  if(ps.length)fold[ps.filter(by).sort().join('|')]=true;draft=null;if(again){start(f.kind,f.from)}else $('dlg').close();toast(`${p.name} saved.`)
  }catch(x){f.id=f.id||null;if($('save')){$('save').disabled=false;$('save').textContent='Save';$('err').textContent=x?.code==='invalid_argument'?'You can view this tree but not change it. Ask the owner for Contributor access.':'That did not save. Check your connection and try again.'}}
 }
 async function remove(id){
@@ -285,10 +306,11 @@ $('dlg').addEventListener('submit',e=>{e.preventDefault();save(false)});
 $('dlg').addEventListener('input',e=>{if(e.target.id==='f-life')$('diedBox').hidden=e.target.value!=='gone';take();hot?.snapshot(()=>({draft}))});
 $('dlg').addEventListener('close',()=>{draft=null});
 $('add').onclick=()=>start('new');
-for(const i of['stage','next','months'])$(i).addEventListener('click',e=>{if(moved)return;const a=e.target.closest('[data-plus]');if(a)return branch(a.dataset.plus);const f=e.target.closest('[data-f]'),b=e.target.closest('[data-id]');if(f)fill(f.dataset.p||b.dataset.id,f.dataset.f);else if(b)person(b.dataset.id)});
+for(const i of['stage','next','months'])$(i).addEventListener('click',e=>{if(moved)return;const u=e.target.closest('[data-fold]');if(u)return flip(u.dataset.fold,u.getAttribute('aria-expanded')==='false');const a=e.target.closest('[data-plus]');if(a)return branch(a.dataset.plus);const f=e.target.closest('[data-f]'),b=e.target.closest('[data-id]');if(f)fill(f.dataset.p||b.dataset.id,f.dataset.f);else if(b)person(b.dataset.id)});
 const chips=(i,fn)=>$(i).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(i).children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)});
 chips('who',v=>{who=v;drawTree()});chips('kind',v=>{kind=v;drawDates()});
 $('find').oninput=()=>{drawTree();$('stage').querySelector('.hit')?.scrollIntoView({block:'nearest',inline:'center'})};
+$('all').onclick=()=>{const k=[...families().keys()],o=!k.every(isOpen);$('find').value='';k.forEach(x=>o?fold[x]=true:delete fold[x]);drawTree();const v=$('view');v.scrollLeft=(v.scrollWidth-v.clientWidth)/2};
 $('in').onclick=()=>zoomTo((zoom||fitZoom(.85))*1.2);$('out').onclick=()=>zoomTo((zoom||fitZoom(.85))/1.2);$('fit').onclick=()=>zoomTo(fitZoom(.2));
 let grab=null,moved=false;const V=$('view');
 V.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0)grab=[e.clientX,e.clientY,V.scrollLeft,V.scrollTop]});
